@@ -28,7 +28,7 @@ public class Descarga implements Runnable {
     @Override
     public void run() {
         Random rand = new Random();
-        int carga = 100+rand.nextInt(400);
+        int carga = 100 + (numero - 1) * 150 + rand.nextInt(150);   
         boolean completada = false;
         
         try {

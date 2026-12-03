@@ -100,27 +100,34 @@ public class VentanaVisual extends JFrame {
         scroll.setPreferredSize(new Dimension(450, 170));
         ventana.add(scroll, gbc);
     }
-
-    public void actualizarBarra(int archivo, int progreso) {
-            barras[archivo - 1].setValue(progreso);
-    }
-
-    public void agregarMensaje(String mensaje) {
-            bitacora.append(mensaje + "\n"); 
-            bitacora.setCaretPosition(
-                    bitacora.getDocument().getLength());
-    }
-
-    public void reiniciar() {
-        for (int i = 0; i < 3; i++) {
-            barras[i].setValue(0);
+        public void actualizarBarra(int archivo, int progreso) {
+            SwingUtilities.invokeLater(() -> {
+                barras[archivo - 1].setValue(progreso);
+            });
         }
 
-        bitacora.setText("");
-    }
+        public void agregarMensaje(String mensaje) {
+            SwingUtilities.invokeLater(() -> {
+                bitacora.append(mensaje + "\n");
+                bitacora.setCaretPosition(
+                        bitacora.getDocument().getLength());
+            });
+        }
 
-    public void presionadoUno(boolean ejecutando) {
-            botonIniciar.setEnabled(!ejecutando);
-            botonParar.setEnabled(ejecutando);
-    }
+        public void reiniciar() {
+            SwingUtilities.invokeLater(() -> {
+                for (int i = 0; i < 3; i++) {
+                    barras[i].setValue(0);
+                }
+
+                bitacora.setText("");
+            });
+        }
+
+        public void presionadoUno(boolean ejecutando) {
+            SwingUtilities.invokeLater(() -> {
+                botonIniciar.setEnabled(!ejecutando);
+                botonParar.setEnabled(ejecutando);
+            });
+        }
 }
